@@ -78,179 +78,454 @@ const employees = [
   }
 ];
 
+//helper functions (update)
 
-const grid = document.getElementById("employeesGrid");
-const info = document.getElementById("filterInfo");
-
-/* Active button highlight */
-function setActiveButton(btn) {
-    const buttons = document.querySelectorAll(".filter-button");
-    buttons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+function updateFilterInfo(text) {
+  document.getElementById("filterInfo").innerHTML = `<strong>Showing:</strong> ${text}`;
 }
 
-function output(title, subtitle, extra) {
-    let html = ''
-     html+= `
-        <div style="
-            background:#111827;
-            color:white;
-            padding:30px;
-            border-radius:6px;
-            text-align:center;
-        ">
-            <h2 style="margin-bottom:15px;">${title}</h2>
-            <p style="font-size:18px; margin-bottom:10px;">
-                ${subtitle}
-            </p>
-            <p style="font-size:14px; color:#cbd5e1;">
-                ${extra}
-            </p>
-        </div>
+function showWelcome() {
+  const grid = document.getElementById("employeesGrid");
+  updateFilterInfo("Welcome! Select a filter from the sidebar to view employees");
+}
+
+function showAllEmployees() {
+
+  const grid = document.getElementById("employeesGrid");
+
+  let html = "";
+
+  employees.forEach(function(emp) {
+    html += `
+      <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️ ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💵 $${emp.salary.toLocaleString()}</p>
+        <p>🗓️ ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>
     `;
-    info.innerHTML = html
+  });
+
+  grid.innerHTML = html;
+  updateFilterInfo(`All Employees (${employees.length})`);
 }
 
-
-//Q1
+// Q1: includes()
 function question1() {
-    const departments = employees.map(emp => emp.department);
-    const result = departments.includes("Marketing");
 
-    info.innerHTML = "Showing: Q1: includes() - Marketing department exists: " + result;
+  const grid = document.getElementById("employeesGrid");
 
-    output(
-        "Q1: includes()",
-        "Does 'Marketing' department exist? " + result,
-        "Departments list: " + departments.join(", ")
-    );
+  const departments = employees.map(function(emp) {
+    return emp.department;
+  });
+
+  const result = departments.includes("Marketing");
+
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q1: includes()</h2>
+      <p>Does 'Marketing' department exist? <strong>${result}</strong></p>
+      <p>Departments: ${departments.join(", ")}</p>
+    </div>
+  `;
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q1: includes()");
 }
 
-//Q2
+// Q2: indexOf()
 function question2() {
-    const names = employees.map(emp => emp.name);
-    const index = names.indexOf("David Kim");
+  const grid = document.getElementById("employeesGrid");
 
-    info.innerHTML = "Showing: Q2: indexOf() - Find David Kim";
+  const names = employees.map(function(emp) {
+    return emp.name;
+  });
 
-    output(
-        "Q2: indexOf()",
-        "David Kim is at index : " + index,
-        "Names list: " + names.join(", ")
-    );
+  const index = names.indexOf("David Kim");
+  const emp = employees[index];
+
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q2: indexOf()</h2>
+      <p>David Kim index: <strong>${index}</strong></p>
+    </div>
+  `;
+
+  if (emp) {
+    html += `
+      <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️ ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💵 $${emp.salary}</p>
+        <p>📅 ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>
+    `;
+  }
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q2: indexOf()");
 }
 
-//Q3
+// Q3: find()
 function question3() {
-    const result = employees.find(emp => emp.department === "Marketing");
+  const grid = document.getElementById("employeesGrid");
 
-    info.innerHTML = "Showing: Q3: find() - First Marketing employee";
+  const result = employees.find(function(emp) {
+    return emp.department === "Marketing";
+  });
 
-    output(
-        "Q3: find()",
-        "First Marketing employee: " + result.name,
-        "Department: " + result.department
-    );
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q3: find()</h2>
+      <p>First Marketing employee: <strong>${result ? result.name : "None"}</strong></p>
+    </div>
+  `;
+
+  if (result) {
+    html += `
+      <div class="employee-card">
+        <h3>${result.name}</h3>
+        <p>✉️ ${result.email}</p>
+        <p>🏢 ${result.department}</p>
+        <p>💼 ${result.position}</p>
+        <p>🛠️ ${result.primarySkill}</p>
+        <p>💵 $${result.salary}</p>
+        <p>📅 ${result.yearsOfExperience} years experience</p>
+        <span class="badge">${result.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>
+    `;
+  }
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q3: find()");
 }
 
-//Q4
+// Q4: findIndex()
 function question4() {
-    const index = employees.findIndex(emp => emp.id === 104);
+  const grid = document.getElementById("employeesGrid");
 
-    info.innerHTML = "Showing: Q4: findIndex() - Find ID 104";
+  const index = employees.findIndex(function(emp) {
+    return emp.id === 104;
+  });
 
-    output(
-        "Q4: findIndex()",
-        "Index of employee with ID 104: " + index,
-        ""
-    );
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q4: findIndex()</h2>
+      <p>Employee ID 104 index: <strong>${index}</strong></p>
+    </div>
+  `;
+
+  if (index !== -1) {
+    const emp = employees[index];
+    html += `
+      <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️ ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💵 $${emp.salary}</p>
+        <p>📅 ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>
+    `;
+  }
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q4: findIndex()");
 }
 
-//Q5
+// Q5: some()
 function question5() {
-    const result = employees.some(emp => emp.yearsExperience > 7);
+  const grid = document.getElementById("employeesGrid");
 
-    info.innerHTML = "Showing: Q5: some() - Any > 7 years exp?";
+  const answer = employees.some(function(emp) {
+    return emp.yearsOfExperience > 7;
+  });
 
-    output(
-        "Q5: some()",
-        "Any employee with more than 7 years experience? " + result,
-        ""
-    );
+  const matches = employees.filter(function(emp) {
+    return emp.yearsOfExperience > 7;
+  });
+
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q5: some()</h2>
+      <p>Any employees with > 7 years experience? <strong>${answer}</strong></p>
+      <p>
+        Found ${matches.length} employee(s)
+      </p>
+    </div>
+  `;
+
+  matches.forEach(function(emp) {
+    html += `
+      <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️ ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💵 $${emp.salary}</p>
+        <p>📅 ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>
+    `;
+  });
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q5: some()");
 }
 
-//Q6
+// Q6: every()
 function question6() {
-    const engineers = employees.filter(emp => emp.department === "Engineering");
-    const result = engineers.every(emp => emp.remote === true);
+  const grid = document.getElementById("employeesGrid");
 
-    info.innerHTML = "Showing: Q6: every() - All Engineering remote?";
+  const engineering = employees.filter(function(emp) {
+    return emp.department === "Engineering";
+  });
 
-    output(
-        "Q6: every()",
-        "Are all Engineering employees remote? " + result,
-        ""
-    );
+  const result = engineering.every(function(emp) {
+    return emp.isRemote === true;
+  });
+
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q6: every()</h2>
+      <p>Are all Engineering employees remote? <strong>${result}</strong></p>
+    </div>
+  `;
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q6: every()");
 }
 
-//Q7
+// Q7: filter()
 function question7() {
-    const result = employees.filter(emp => emp.remote && emp.salary > 80000);
 
-    info.innerHTML = "Showing: Q7: filter() - Remote & > $80k";
+  const grid = document.getElementById("employeesGrid");
 
-    output(
-        "Q7: filter()",
-        "Employees who are remote and earn > $80k: " + result.length,
-        ""
-    );
+  const result = employees.filter(function(emp) {
+    return emp.isRemote === true && emp.salary > 80000;
+  });
+
+  let html = "";
+  html += `
+    <div class="result-box">
+      <h2>Q7: filter()</h2>
+      <p>Remote employees earning > $80,000: <strong>${result.length} found</strong></p>
+    </div>
+  `;
+
+  result.forEach(function(emp) {
+    html += `
+      <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️ ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💵 $${emp.salary.toLocaleString()}</p>
+        <p>📅 ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>
+    `;
+  });
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q7: filter()");
 }
 
-//Q8
-function question8() {
-    const result = employees.map(emp => emp.name + " - " + emp.name.toLowerCase().replace(" ", ".") + "@company.com");
+//Q8 map()
+function question8(){
 
-    info.innerHTML = "Showing: Q8: map() - Name & Email only";
+  const grid = document.getElementById("employeesGrid");
 
-    output(
-        "Q8: map()",
-        "Mapped Name & Email List",
-        result.join(" | ")
-    );
-}
+  const result = employees.map(function(emp){
+    return {name: emp.name, email: emp.email};
+  });
 
-//Q9
-function question9() {
-    const departments = employees.map(emp => emp.department);
+  let html = "";
+  html +=`
+  <div class="result-box">
+    <h2>Q8: map()</h2>
+    <p>Mapped to Name & Email only: <strong>${result.length} employees</strong></p>
+  </div>`;
 
-    const unique = departments.filter(function(dept, index) {
-        return departments.indexOf(dept) === index;
+  result.forEach(function(emp){
+    html+=`
+    <div class ="employee-card">
+      <h3>${emp.name}</h3>
+      <p>✉️${emp.email}</p>
+    </div>`;
+  });
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q8: map()");
+};
+
+//Q9 join()
+function question9(){
+
+  const grid = document.getElementById("employeesGrid");
+
+  const departments = employees.map(function(emp){
+    return emp.department;
+  });
+
+  const uniqueDepartments = departments.filter(function(dep, index){
+    return departments.indexOf(dep) === index;
+  });
+
+  const result = uniqueDepartments.join(" , ");
+
+  let html = "";
+  html +=`
+  <div class = "result-box">
+    <h2>Q9:join()</h2>
+    <p>Unique departments joined: <strong>${result}</strong></p>
+  </div>`;
+
+  grid.innerHTML = html;
+  updateFilterInfo("Q9: join()")
+};
+
+//Q10 concat ()
+function question10(){
+
+  const grid = document.getElementById("employeesGrid");
+
+  const newHires = [
+    {
+      id: 108,
+      name: "Anna Taylor",
+      department: "HR",
+      position: "HR Specialist",
+      primarySkill: "Recruitment",
+      salary: 68000,
+      yearsOfExperience: 3,
+      isRemote: false,
+      email: "anna.taylor@company.com"
+    },
+    {
+      id: 109,
+      name: "Tom Brooks",
+      department: "Engineering",
+      position: "Backend Developer",
+      primarySkill: "Node.js",
+      salary: 85000,
+      yearsOfExperience: 4,
+      isRemote: true,
+      email: "tom.brooks@company.com"
+    }
+  ];
+
+  const combined = employees.concat(newHires);
+
+  let html = "";
+  html+=`
+  <div class = "result-box">
+    <h2>Q10: concat()</h2>
+    <p>Total employees after adding new hires is : <strong>${combined.length}</strong></p>
+    <p> Original employees : ${employees.length} + New hires : ${newHires.length}</p>
+    </div>`;
+
+    combined.forEach(function(emp){
+      html+=`
+      <div class = "employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️${emp.email}</p>
+        <p>🏢${emp.department}</p>
+        <p>💼${emp.position}</p>
+        <p>🛠️${emp.primarySkill}</p>
+        <p>💵$${emp.salary}</p>
+        <p>Years of experiance ${emp.yearsOfExperience}</p>
+        <span class = "badge">${emp.isRemote ? "🏘️ Remote" : "🏢 Office"}</span>
+      </div>`;
     });
 
-    const result = unique.join(", ");
+    grid.innerHTML = html;
+    updateFilterInfo("Q10: concat()")
+};
 
-    info.innerHTML = "Showing: Q9: join() - Unique departments";
+//Bonus Q1
+function bonus1(){
+  const grid = document.getElementById("employeesGrid");
+  const filtered = employees.filter(function(emp){
+    return emp.primarySkill === "JavaScript";
+  });
 
-    output(
-        "Q9: join()",
-        "Unique Departments: " + result,
-        ""
-    );
+  const result = filtered.map(function(emp){
+    return emp.name;
+  })
+  let html = "";
+  html+=`
+  <div class = "result-box">
+    <h2>Bonus 1</h2>
+    <p>JavaScript devs : <strong>${result}</strong></p>
+  </div>`;
+
+  filtered.forEach(function(emp){
+    html +=`
+    <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>📧 ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💰 $${emp.salary.toLocaleString()}</p>
+        <p>📅 ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏠 Remote" : "🏢 Office"}</span>
+      </div>
+    `;
+  });
+
+  grid.innerHTML = html;
+  updateFilterInfo("Bonus 1");
+};
+
+//Bonus Q2
+function bonus2(){
+  const grid = document.getElementById("employeesGrid");
+  const remoteEmployees = employees.filter(function(emp){
+    return emp.isRemote === true;
+  });
+  const result = remoteEmployees.every(function(emp){
+    return emp.yearsOfExperience >=4;
+  });
+  let html = "";
+  html +=`
+  <div class = "result-box">
+    <h2>Bonus 2</h2>
+    <p>Do all remote employees have 4+ years of experiance? <strong>${result}</strong></p>
+  </div>`;
+
+  remoteEmployees.forEach(function(emp){
+    html+=`
+      <div class="employee-card">
+        <h3>${emp.name}</h3>
+        <p>✉️ ${emp.email}</p>
+        <p>🏢 ${emp.department}</p>
+        <p>💼 ${emp.position}</p>
+        <p>🛠️ ${emp.primarySkill}</p>
+        <p>💵 $${emp.salary}</p>
+        <p>📅 ${emp.yearsOfExperience} years experience</p>
+        <span class="badge">${emp.isRemote ? "🏠 Remote" : "🏢 Office"}</span>
+      </div>`;
+  })
 }
 
-//Q10
-function question10() {
-    const newHire = [
-        { id: 106, name: "James Lee", department: "Engineering", salary: 88000, yearsExperience: 3, remote: true }
-    ];
 
-    const updated = employees.concat(newHire);
-
-    info.innerHTML = "Showing: Q10: concat() - Add new hires";
-
-    output(
-        "Q10: concat()",
-        "Total employees after adding new hire: " + updated.length,
-        ""
-    );
-}

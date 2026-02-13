@@ -15,8 +15,7 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
-
+/* side-bar */
 .sidebar {
     width: 300px;
     background: #0f172a;
@@ -37,23 +36,38 @@ body {
     color: #94a3b8;
 }
 
-.filter-button {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 8px;
-    border: none;
-    border-radius: 6px;
-    background: #1e293b;
-    color: white;
-    cursor: pointer;
-    transition: 0.2s;
+/* buttons */
+.filter-button{
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  margin: 6px 0;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
 }
 
-.filter-button:hover {
-    background: #334155;
+.filter-button:hover{
+  background: rgba(255,255,255,0.10);
 }
 
-/* MAIN AREA */
+.filter-button:active{
+  transform: scale(0.99);
+}
+
+.filter-button.active{
+  background: rgba(33,150,243,0.22);
+  border-color: rgba(33,150,243,0.65);
+  box-shadow: 0 0 0 2px rgba(33,150,243,0.25) inset;
+  font-weight: 700;
+}
+
+.filter-button.active:hover{
+  background: rgba(33,150,243,0.28);
+}
 
 .container {
     flex: 1;
@@ -100,15 +114,4 @@ body {
 
 .employee-card:hover {
     transform: scale(1.02);
-}
-
-.code-block {
-    background: #020617;
-    padding: 15px;
-    border-radius: 8px;
-    font-family: monospace;
-    font-size: 14px;
-    margin-top: 20px;
-    white-space: pre-wrap;
-    color: #38bdf8;
 }
